@@ -5,7 +5,7 @@ from homeassistant.components.sensor import SensorEntity
 from .const import PERIODER
 
 _LOGGER = logging.getLogger(__name__)
-NORDPOOL_API = "https://api.nordpool.group/v1/marketdata/page/10?currency=DKK&area={}"
+NORDPOOL_API = "https://www.nordpoolgroup.com/api/marketdata/page/10?currency=DKK&area={}"
 
 def get_period_type(now: datetime):
     t = now.time()
@@ -85,3 +85,4 @@ class ElprisKombiSensor(SensorEntity):
             "next_48h": self._data[:48],
             "tariffer": self._tariffer
         }
+
