@@ -1,0 +1,10 @@
+{
+  "domain": "elpris_kombi",
+  "name": "Elpris Kombi",
+  "version": "1.2.0",
+  "documentation": "https://github.com/elpris_kombi/elpris_kombi",
+  "requirements": ["requests"],
+  "codeowners": ["@elpris_kombi"],
+  "iot_class": "cloud_polling",
+  "config_flow": true
+}
