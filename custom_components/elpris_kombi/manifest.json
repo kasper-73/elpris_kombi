@@ -2,9 +2,9 @@
   "domain": "elpris_kombi",
   "name": "Elpris Kombi",
   "version": "1.2.0",
-  "documentation": "https://github.com/elpris_kombi/elpris_kombi",
+  "documentation": "https://github.com/kasper-73/elpris_kombi",
   "requirements": ["requests"],
-  "codeowners": ["@elpris_kombi"],
+  "codeowners": ["@kasper-73"],
   "iot_class": "cloud_polling",
   "config_flow": true
 }
