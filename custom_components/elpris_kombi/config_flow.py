@@ -1,6 +1,7 @@
 import voluptuous as vol
 from homeassistant import config_entries
-from . import DOMAIN
+
+DOMAIN = "elpris_kombi"
 
 class ElprisKombiConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     VERSION = 1
@@ -23,9 +24,7 @@ class ElprisKombiConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         })
         return self.async_show_form(step_id="user", data_schema=schema)
 
-    @staticmethod
-    @config_entries.ConfigFlowHandler.async_show_options_flow
-    async def async_get_options_flow(config_entry):
+    async def async_get_options_flow(self, config_entry):
         return ElprisKombiOptionsFlow(config_entry)
 
 
@@ -38,6 +37,7 @@ class ElprisKombiOptionsFlow(config_entries.OptionsFlow):
             return self.async_create_entry(title="", data=user_input)
 
         data = self.config_entry.data | self.config_entry.options
+
         schema = vol.Schema({
             vol.Required("include_vat", default=data.get("include_vat", False)): bool,
             vol.Required("sommer_lav", default=data.get("sommer_lav", 6.46)): float,
